@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bult6xibggbft"]
+
+[ext_resource type="Texture2D" uid="uid://dq7ujbda8komu" path="res://Assets/brackeys_platformer_assets/sprites/slime_green.png" id="1_v1qfn"]
+[ext_resource type="Script" uid="uid://dh7vnqftrovuu" path="res://Scripts/slime_green.gd" id="1_vww16"]
+[ext_resource type="PackedScene" uid="uid://dwo85rrkv42rx" path="res://Scenes/killzone.tscn" id="2_hh5uf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6whob"]
+atlas = ExtResource("1_v1qfn")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7krg"]
+atlas = ExtResource("1_v1qfn")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tx0tn"]
+atlas = ExtResource("1_v1qfn")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjtap"]
+atlas = ExtResource("1_v1qfn")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_26let"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6whob")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u7krg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tx0tn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wjtap")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_26let"]
+size = Vector2(10, 12)
+
+[node name="slime_green" type="Node2D" unique_id=1005855548]
+script = ExtResource("1_vww16")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=466396378]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_26let")
+autoplay = "default"
+
+[node name="killzone" parent="." unique_id=1454388663 instance=ExtResource("2_hh5uf")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=615594563]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_26let")
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=464943849]
+unique_name_in_owner = true
+position = Vector2(0, 6)
+target_position = Vector2(10, 0)
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=126731793]
+unique_name_in_owner = true
+position = Vector2(0, 6)
+target_position = Vector2(-10, 0)
