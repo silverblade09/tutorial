@@ -152,7 +152,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_v158k"]
 resource_name = "rise"
-length = 6.5
+length = 7.5
 loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -161,15 +161,15 @@ tracks/0/path = NodePath("platforms/platform4_1:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.5, 3.75, 6.3),
+"times": PackedFloat32Array(0.5, 3.75, 7.3),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(-847, -171), Vector2(-847, -429), Vector2(-1146, -731)]
+"values": [Vector2(-847, -171), Vector2(-847, -429), Vector2(-847, -1146)]
 }
 
 [sub_resource type="Animation" id="Animation_o5yvi"]
 resource_name = "rise 2"
-length = 6.5
+length = 7.5
 loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -178,7 +178,7 @@ tracks/0/path = NodePath("platforms/platform4_2:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.5, 3.75, 6.3),
+"times": PackedFloat32Array(0.5, 3.75, 7.3),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(-879, -171), Vector2(-879, -429), Vector2(-879, -1146)]
@@ -376,6 +376,12 @@ theme_override_font_sizes/font_size = 8
 text = "Coins: X"
 horizontal_alignment = 1
 autowrap_mode = 2
+
+[node name="time_label" type="Label" parent="game_manager" unique_id=326769433]
+offset_left = 136.0
+offset_top = -1282.0
+offset_right = 163.0
+offset_bottom = -1259.0
 
 [node name="labels" type="Node" parent="." unique_id=1605331522]
 
