@@ -7,6 +7,7 @@ var direction = 1
 @onready var sprite: AnimatedSprite2D = %AnimatedSprite2D
 
 
+
 func _process(delta: float) -> void:
 	position.x += direction * speed * delta
 	if ray_cast_right.is_colliding():
