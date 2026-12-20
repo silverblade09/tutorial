@@ -8,6 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://dwo85rrkv42rx" path="res://Scenes/killzone.tscn" id="5_wowpa"]
 [ext_resource type="PackedScene" uid="uid://bult6xibggbft" path="res://Scenes/slime_green.tscn" id="6_i6g32"]
 [ext_resource type="FontFile" uid="uid://dojfydf4ldk8l" path="res://Assets/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="7_1l0tm"]
+[ext_resource type="PackedScene" uid="uid://dwa5ctuvgssk7" path="res://Scenes/spike.tscn" id="9_h4fw4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h4fw4"]
+size = Vector2(7, 105)
 
 [sub_resource type="Animation" id="Animation_wrm1d"]
 length = 0.001
@@ -377,11 +381,25 @@ text = "Coins: X"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="time_label" type="Label" parent="game_manager" unique_id=326769433]
-offset_left = 136.0
-offset_top = -1282.0
-offset_right = 163.0
-offset_bottom = -1259.0
+[node name="time_label" type="Label" parent="game_manager" unique_id=727272548]
+unique_name_in_owner = true
+offset_left = 65.0
+offset_top = -1231.0
+offset_right = 118.0
+offset_bottom = -1219.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_1l0tm")
+theme_override_font_sizes/font_size = 8
+text = "Time:"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="timer_stop" type="Area2D" parent="game_manager" unique_id=2100671690]
+position = Vector2(21, -1227)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="game_manager/timer_stop" unique_id=630371657]
+position = Vector2(0.5, 4.5)
+shape = SubResource("RectangleShape2D_h4fw4")
 
 [node name="labels" type="Node" parent="." unique_id=1605331522]
 
@@ -512,7 +530,8 @@ root_node = NodePath("../../..")
 libraries/ = SubResource("AnimationLibrary_h4fw4")
 autoplay = &"rise 2"
 
-[node name="CharacterBody2D" parent="." unique_id=1363854972 instance=ExtResource("1_ebmjs")]
+[node name="player" parent="." unique_id=1363854972 instance=ExtResource("1_ebmjs")]
+position = Vector2(-23, -54)
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1257951615]
 tile_set = SubResource("TileSet_26let")
@@ -550,3 +569,66 @@ position = Vector2(-472, -172)
 
 [node name="slime_green2" parent="." unique_id=1516064428 instance=ExtResource("6_i6g32")]
 position = Vector2(-535, -1164)
+
+[node name="spikes" type="Node" parent="." unique_id=1612529125]
+
+[node name="spike13" parent="spikes" unique_id=2097943967 instance=ExtResource("9_h4fw4")]
+position = Vector2(-826, -1027)
+rotation = 0.024182925
+scale = Vector2(0.99999964, 0.99999964)
+
+[node name="spike14" parent="spikes" unique_id=1400708609 instance=ExtResource("9_h4fw4")]
+position = Vector2(-897, -951)
+rotation = -3.1234555
+scale = Vector2(0.9999997, 0.9999997)
+
+[node name="spike9" parent="spikes" unique_id=648799736 instance=ExtResource("9_h4fw4")]
+position = Vector2(-829.2787, -769.7831)
+rotation = 0.012091462
+scale = Vector2(0.9999998, 0.9999998)
+
+[node name="spike10" parent="spikes" unique_id=2083511694 instance=ExtResource("9_h4fw4")]
+position = Vector2(-839.27875, -641.7831)
+rotation = 0.012091462
+scale = Vector2(0.9999998, 0.9999998)
+
+[node name="spike11" parent="spikes" unique_id=430464240 instance=ExtResource("9_h4fw4")]
+position = Vector2(-831, -875)
+rotation = -0.044543747
+scale = Vector2(0.9999999, 0.9999999)
+
+[node name="spike12" parent="spikes" unique_id=1263374820 instance=ExtResource("9_h4fw4")]
+position = Vector2(-882, -717)
+rotation = -3.135547
+scale = Vector2(0.9999999, 0.9999999)
+
+[node name="spike5" parent="spikes" unique_id=1783061025 instance=ExtResource("9_h4fw4")]
+position = Vector2(-878, -321)
+rotation = -3.135547
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="spike6" parent="spikes" unique_id=1967955024 instance=ExtResource("9_h4fw4")]
+position = Vector2(-878, -480)
+rotation = -3.135547
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="spike7" parent="spikes" unique_id=1422207438 instance=ExtResource("9_h4fw4")]
+position = Vector2(-903.99994, -572)
+rotation = -3.135547
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="spike8" parent="spikes" unique_id=1028748351 instance=ExtResource("9_h4fw4")]
+position = Vector2(-878, -400)
+rotation = -3.135547
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="spike" parent="spikes" unique_id=837781475 instance=ExtResource("9_h4fw4")]
+position = Vector2(-842, -275)
+
+[node name="spike3" parent="spikes" unique_id=1377079869 instance=ExtResource("9_h4fw4")]
+position = Vector2(-842, -434)
+
+[node name="spike4" parent="spikes" unique_id=20379450 instance=ExtResource("9_h4fw4")]
+position = Vector2(-842, -515)
+
+[connection signal="body_entered" from="game_manager/timer_stop" to="game_manager" method="_on_timer_stop_body_entered"]
